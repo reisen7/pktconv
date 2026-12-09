@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pktconv"
+version = "1.0.0"
+description = "Convert Cisco Packet Tracer 7.x/8.x/9.x .pkt/.pka files so they open in Packet Tracer 6.2"
+readme = "README_EN.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+authors = [
+    { name = "reisen7" },
+]
+keywords = ["cisco", "packet-tracer", "pkt", "pka", "converter", "networking", "education"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Education",
+    "Topic :: Utilities",
+]
+
+# zero hard dependencies: the pure-Python Twofish/EAX implementation is
+# vendored. Installing pycryptodome only speeds up large files.
+[project.optional-dependencies]
+fast = ["pycryptodome>=3.10"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+pktconv = "pktconv.__main__:main"
+
+[project.urls]
+Documentation = "https://github.com/reisen7/pktconv#readme"
+Source = "https://github.com/reisen7/pktconv"
+
+[tool.setuptools.packages.find]
+where = ["src"]

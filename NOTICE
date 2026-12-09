@@ -1,0 +1,34 @@
+pktconv — third-party notices
+=============================
+
+This project vendors (embeds) code from the following upstream works.
+We are grateful to their authors.
+
+1. pktforge — Cisco Packet Tracer cryptographic pipeline
+   Upstream author: I Nyoman Widiyasa Jayananda
+   License: MIT — Copyright (c) 2026 I Nyoman Widiyasa Jayananda
+   Used in: src/pktconv/crypto/pipeline.py, eax.py, cmac.py, ctr.py
+   The cryptographic pipeline structure, the Packet Tracer container
+   constants (key/nonce) and the de/obfuscation layer logic derive from
+   this project's reverse-engineering work.
+
+2. twofish_py — pure-Python Twofish implementation
+   Upstream author: Bjorn Edstrom <be@bjrn.se>, 13 december 2007
+   Derived from Dr Brian Gladman's reference implementation, whose
+   copyright and permissive notice are preserved verbatim in the file
+   header as required.
+   Used in: src/pktconv/crypto/twofish_py.py
+
+Format research acknowledgements
+--------------------------------
+The container format documentation in docs/FORMAT.md consolidates
+publicly documented reverse engineering, including the ptfmt research
+notes (GPLv3, used as a documentation reference only — no code copied)
+and independent verification against Packet Tracer binaries. The
+conversion rules in docs/CONVERSION_RULES.md were established
+empirically by controlled mutation testing against a licensed local
+copy of Packet Tracer 6.2 Student.
+
+Cisco, Cisco Packet Tracer and Cisco Networking Academy are trademarks
+of Cisco Systems, Inc. This project is not affiliated with, endorsed
+or sponsored by Cisco Systems, Inc.
