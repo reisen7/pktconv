@@ -36,7 +36,7 @@ pip install .          # 或者免安装：export PYTHONPATH=src（Windows: set 
 ```bash
 pktconv convert input.pkt                 # 输出 input_pt62.pkt
 pktconv convert input.pkt -o out.pkt      # 指定输出
-pktconv convert ./家庭作业文件夹/ --output-dir ./转换结果/   # 批量目录
+pktconv convert ./work/ --output-dir ./转换结果/   # 批量目录
 pktconv info input.pkt                    # 只体检不转换：版本/设备数/不兼容项
 ```
 
